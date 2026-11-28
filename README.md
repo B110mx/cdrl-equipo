@@ -164,3 +164,10 @@ está disponible. Para una revisión aislada se puede ejecutar:
 La ejecución aislada debe mostrar cobertura aprobada para caso normal, vacío,
 límites, fallo declarado, restricciones, reproducibilidad, parametrización y
 ejecución real.
+
+## Preparación y operación del ensayo
+
+El [runbook operativo](docs/runbook-operativo.md) documenta los requisitos de
+GNU Make, Python y Docker Compose, el arranque reproducible, el diagnóstico y
+recuperación no destructiva, el rollback cubierto y los límites para AWS Academy.
+Consulta ese procedimiento antes de repetir o reportar un ensayo.

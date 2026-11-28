@@ -1,13 +1,19 @@
 ﻿"""Conexión a PostgreSQL usando configuración de entorno sintética."""
 import os
+from pathlib import Path
+
 import psycopg2
+from dotenv import load_dotenv
 from psycopg2 import OperationalError
+
+ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
 
 
 class DatabaseConnection:
     """Gestiona la conexión a PostgreSQL con variables de entorno."""
 
     def __init__(self):
+        load_dotenv(ENV_FILE)
         # Valores por defecto coinciden con .env.example y Docker
         self.host = os.getenv("POSTGRES_HOST", "localhost")
         self.port = int(os.getenv("POSTGRES_PORT", "5432"))
