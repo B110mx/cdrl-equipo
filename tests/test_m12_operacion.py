@@ -92,8 +92,7 @@ class TestM12Operacion(unittest.TestCase):
 
     def test_reporte_maquina_m12_cumple_contrato_y_limites(self):
         artifact = ROOT / "artifacts/m12-operational-run.json"
-        if not artifact.is_file():
-            return
+        self.assertTrue(artifact.is_file(), "Falta el resultado M12 en artifacts/")
         report = json.loads(artifact.read_text(encoding="utf-8"))
         self.assertEqual(report.get("module"), "m12-operational-rehearsal")
         self.assertEqual(report.get("status"), "passed")

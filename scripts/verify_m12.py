@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts.evidence_support import source_revision
+
 ARTIFACT_PATH = ROOT / "artifacts" / "m12-operational-run.json"
 EVIDENCE_PATH = ROOT / "evidence" / "m12-operational-rehearsal.json"
 
@@ -33,34 +35,6 @@ SECRET_PATTERNS = (
     ("github_token", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_" + r"[A-Za-z0-9]{36}\b")),
     ("bearer_token", re.compile(r"(?i)bearer\s+[A-Za-z0-9\-._~+/]{24,}=*")),
 )
-
-
-def git_metadata() -> tuple[str, bool]:
-    """Obtiene commit_sha y source_dirty del repositorio local."""
-    commit_sha = "unknown"
-    source_dirty = True
-
-    rev = subprocess.run(
-        ["git", "rev-parse", "HEAD"],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if rev.returncode == 0 and rev.stdout.strip():
-        commit_sha = rev.stdout.strip()
-
-    status = subprocess.run(
-        ["git", "status", "--porcelain"],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if status.returncode == 0:
-        source_dirty = bool(status.stdout.strip())
-
-    return commit_sha, source_dirty
 
 
 def check_required_files() -> list[str]:
@@ -191,15 +165,14 @@ def scan_for_secrets() -> dict:
 
 def write_evidence(report: dict, test_summary: dict, secrets_summary: dict) -> Path:
     """Guarda la evidencia auditable de M12 en evidence/m12-operational-rehearsal.json."""
-    commit_sha, source_dirty = git_metadata()
+    revision = source_revision()
     EVIDENCE_PATH.parent.mkdir(parents=True, exist_ok=True)
 
     evidence = {
         "module": "m12-operational-rehearsal",
         "status": "passed",
         "verified_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
-        "commit_sha": commit_sha,
-        "source_dirty": source_dirty,
+        **revision,
         "artifact": {
             "path": ARTIFACT_PATH.relative_to(ROOT).as_posix(),
             "status": report.get("status"),
