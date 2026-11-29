@@ -25,9 +25,11 @@ verify:
 	$(VENV_PYTHON) scripts/verify_m08.py
 	@echo "=> Verificando seguridad NoSQL, abuso controlado y auditoría M09..."
 	$(VENV_PYTHON) scripts/verify_m09.py
-
+	@echo "=> Verificando ensayo operativo local M12 (carga, fallo de dependencia y recuperación)..."
+	$(VENV_PYTHON) scripts/verify_m12.py
 
 run:
 	$(VENV_PYTHON) scripts/run_m08.py
 	$(VENV_PYTHON) scripts/benchmark_m08.py
 	$(VENV_PYTHON) scripts/run_m09.py
+	$(VENV_PYTHON) scripts/run_m12.py
