@@ -14,7 +14,8 @@ from urllib.parse import urlparse
 import boto3
 from botocore.config import Config
 from botocore.exceptions import (
-    ConnectionClosedError, EndpointConnectionError, ReadTimeoutError,
+    ConnectTimeoutError, ConnectionClosedError, EndpointConnectionError,
+    ReadTimeoutError,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +28,8 @@ from src.document_store import DocumentEventStore
 NAMESPACE = uuid.UUID("dce20a04-bcbd-4a3d-b013-72d5920a6c83")
 START = datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc)
 DEPENDENCY_ERRORS = (
-    ConnectionClosedError, EndpointConnectionError, ReadTimeoutError,
+    ConnectTimeoutError, ConnectionClosedError, EndpointConnectionError,
+    ReadTimeoutError,
 )
 
 
