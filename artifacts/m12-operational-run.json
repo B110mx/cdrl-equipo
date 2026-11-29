@@ -1,0 +1,89 @@
+{
+  "module": "m12-operational-rehearsal",
+  "status": "passed",
+  "technical_author": "Luis Bryan Rojas Rodriguez",
+  "commit_sha": "e3e910591cbded302867dd26e6dae32b72e5142a",
+  "source_dirty": false,
+  "generated_at": "2026-11-29T19:24:03.097342+00:00",
+  "command": "python scripts/run_m12.py",
+  "environment": "docker-compose-dynamodb-local",
+  "method": {
+    "fixture": "synthetic-deterministic-m12",
+    "load": "sequential; no concurrency or throughput claim",
+    "events": 30,
+    "clock": "time.perf_counter_ns",
+    "percentile": "nearest-rank",
+    "warmup": 0,
+    "fault": "isolated loopback endpoint refuses the DynamoDB request",
+    "recovery": "read and idempotent write through healthy local client"
+  },
+  "operations": {
+    "created_this_run": 0,
+    "reused_on_first_pass": 30,
+    "repeated_without_new_effect": 30,
+    "read_successes": 30,
+    "unexpected_errors": 0,
+    "expected_dependency_failures": 1,
+    "observed_failure_rate": 0.010753,
+    "attempts_including_injected_fault": 93,
+    "count_before_repeat": 30,
+    "count_after_repeat": 30,
+    "count_after_recovery": 30
+  },
+  "latency": {
+    "initial_write": {
+      "unit": "ms",
+      "count": 30,
+      "p50": 87.921,
+      "p95": 88.787,
+      "maximum": 92.061
+    },
+    "idempotent_repeat": {
+      "unit": "ms",
+      "count": 30,
+      "p50": 87.956,
+      "p95": 91.797,
+      "maximum": 91.862
+    },
+    "read": {
+      "unit": "ms",
+      "count": 30,
+      "p50": 43.975,
+      "p95": 44.477,
+      "maximum": 44.563
+    },
+    "injected_failure_ms": 1017.054,
+    "recovery_read_ms": 43.202,
+    "recovery_repeat_ms": 87.994
+  },
+  "failure": {
+    "expected_error_type": "ConnectTimeoutError",
+    "dependency_process_stopped": false,
+    "healthy_client_restored": true
+  },
+  "checks": {
+    "load_wrote_or_reused_all_events": {
+      "status": "passed"
+    },
+    "repeated_request_added_no_events": {
+      "status": "passed"
+    },
+    "all_reads_returned_expected_event": {
+      "status": "passed"
+    },
+    "dependency_unavailable_observed": {
+      "status": "passed"
+    },
+    "recovery_read_succeeded": {
+      "status": "passed"
+    },
+    "recovery_repeat_was_idempotent": {
+      "status": "passed"
+    }
+  },
+  "limits": [
+    "Local sequential workload; p95 depends on host and sample size.",
+    "Fault is an isolated unavailable endpoint, not an outage of the Compose container.",
+    "No AWS, production SLA, concurrency or capacity conclusion."
+  ]
+}

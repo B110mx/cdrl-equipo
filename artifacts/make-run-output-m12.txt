@@ -1,0 +1,240 @@
+C:/Users/H33B3/Documents/cdrl-equipo/.venv/Scripts/python.exe scripts/run_m08.py
+{
+  "module": "m08-stable-document-pagination",
+  "status": "passed",
+  "technical_author": "Luis Bryan Rojas Rodriguez",
+  "commit_sha": "e3e910591cbded302867dd26e6dae32b72e5142a",
+  "source_dirty": true,
+  "generated_at": "2026-11-29T19:23:05.850081+00:00",
+  "synthetic_fixture": "fixtures/m08-pagination.json",
+  "page_size": 5,
+  "normal_page_sizes": [
+    5,
+    5,
+    5,
+    5,
+    4
+  ],
+  "insertion_page_sizes_after_first": [
+    5,
+    5,
+    5,
+    5
+  ],
+  "cases": {
+    "normal_complete_ordered_traversal": {
+      "status": "passed"
+    },
+    "boundary_empty_device": {
+      "status": "passed"
+    },
+    "boundary_final_partial_page": {
+      "status": "passed"
+    },
+    "boundary_insertions_are_positional": {
+      "status": "passed"
+    },
+    "declared_failure_mismatched_cursor_rejected": {
+      "status": "passed"
+    }
+  }
+}
+C:/Users/H33B3/Documents/cdrl-equipo/.venv/Scripts/python.exe scripts/benchmark_m08.py
+{
+  "module": "m08-document-query-benchmark",
+  "status": "passed",
+  "technical_author": "Luis Bryan Rojas Rodriguez",
+  "commit_sha": "e3e910591cbded302867dd26e6dae32b72e5142a",
+  "source_dirty": true,
+  "generated_at": "2026-11-29T19:23:12.862567+00:00",
+  "environment": {
+    "python": "3.14.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "backend": "dynamodb-local",
+    "region": "us-east-1",
+    "table": "cdrl-events"
+  },
+  "method": {
+    "clock": "time.perf_counter_ns",
+    "percentile": "nearest-rank",
+    "warmup_runs_excluded": 5,
+    "measured_repetitions_per_variant": 40,
+    "dataset_events": 240,
+    "page_size": 25,
+    "fixture_kind": "deterministic-synthetic"
+  },
+  "baseline": {
+    "description": "query completo de la partici�n y recorte en cliente",
+    "items_materialized_per_run": 240,
+    "unit": "milliseconds",
+    "p50": 58.2324,
+    "p95": 64.5408,
+    "minimum": 54.4365,
+    "maximum": 66.5188
+  },
+  "optimized": {
+    "description": "query con Limit y cursor sobre la clave primaria",
+    "items_returned_per_run": 25,
+    "unit": "milliseconds",
+    "p50": 47.9135,
+    "p95": 48.7558,
+    "minimum": 44.1296,
+    "maximum": 50.2938
+  },
+  "comparison": {
+    "same_first_page": true,
+    "p50_baseline_over_optimized": 1.215365,
+    "trade_off": "Limit reduce datos materializados y habilita continuaci�n; el cursor no ofrece una instant�nea ante escrituras concurrentes.",
+    "claim": "Resultado observado en este entorno; no se generaliza a producci�n."
+  }
+}
+C:/Users/H33B3/Documents/cdrl-equipo/.venv/Scripts/python.exe scripts/run_m09.py
+{
+  "assignment_id": "m09-nosql-security-audit",
+  "status": "passed",
+  "technical_author": "Luis Bryan Rojas Rodriguez",
+  "commit_sha": "e3e910591cbded302867dd26e6dae32b72e5142a",
+  "source_dirty": true,
+  "generated_at": "2026-11-29T19:23:14.317120+00:00",
+  "command": "python scripts/run_m09.py",
+  "workflow_commands": [
+    "make setup",
+    "make verify",
+    "make run"
+  ],
+  "synthetic_fixture": "fixtures/document_data.json",
+  "policy": "src/access-control-policy.json",
+  "cases": {
+    "normal_authorized_read": {
+      "status": "passed",
+      "operation": "events/read"
+    },
+    "boundary_reader_write_denied": {
+      "status": "passed",
+      "error_code": "ACCESS_DENIED",
+      "audit_result": "denied",
+      "operation": "events/write"
+    },
+    "boundary_auditor_business_read_denied": {
+      "status": "passed",
+      "error_code": "ACCESS_DENIED",
+      "audit_result": "denied",
+      "operation": "events/read"
+    },
+    "declared_failure_writer_admin_denied": {
+      "status": "passed",
+      "error_code": "ACCESS_DENIED",
+      "audit_result": "denied",
+      "operation": "events/administer"
+    },
+    "controlled_abuse_remediated": {
+      "status": "passed",
+      "error_code": "ACCESS_DENIED",
+      "audit_result": "denied",
+      "operation": "events/read",
+      "unguarded_access_observed": true,
+      "guarded_access_denied": true
+    },
+    "audit_contract_and_secret_absence": {
+      "status": "passed",
+      "audit_records": 5,
+      "minimal_contract": true,
+      "forbidden_terms_absent": true
+    }
+  },
+  "audit_summary": {
+    "records_persisted": 5,
+    "allowed": 1,
+    "denied": 4
+  }
+}
+C:/Users/H33B3/Documents/cdrl-equipo/.venv/Scripts/python.exe scripts/run_m12.py
+{
+  "module": "m12-operational-rehearsal",
+  "status": "passed",
+  "technical_author": "Luis Bryan Rojas Rodriguez",
+  "commit_sha": "e3e910591cbded302867dd26e6dae32b72e5142a",
+  "source_dirty": true,
+  "generated_at": "2026-11-29T19:23:23.691580+00:00",
+  "command": "python scripts/run_m12.py",
+  "environment": "docker-compose-dynamodb-local",
+  "method": {
+    "fixture": "synthetic-deterministic-m12",
+    "load": "sequential; no concurrency or throughput claim",
+    "events": 30,
+    "clock": "time.perf_counter_ns",
+    "percentile": "nearest-rank",
+    "warmup": 0,
+    "fault": "isolated loopback endpoint refuses the DynamoDB request",
+    "recovery": "read and idempotent write through healthy local client"
+  },
+  "operations": {
+    "created_this_run": 0,
+    "reused_on_first_pass": 30,
+    "repeated_without_new_effect": 30,
+    "read_successes": 30,
+    "unexpected_errors": 0,
+    "expected_dependency_failures": 1,
+    "observed_failure_rate": 0.010753,
+    "attempts_including_injected_fault": 93,
+    "count_before_repeat": 30,
+    "count_after_repeat": 30,
+    "count_after_recovery": 30
+  },
+  "latency": {
+    "initial_write": {
+      "unit": "ms",
+      "count": 30,
+      "p50": 87.99,
+      "p95": 90.422,
+      "maximum": 92.208
+    },
+    "idempotent_repeat": {
+      "unit": "ms",
+      "count": 30,
+      "p50": 87.989,
+      "p95": 88.644,
+      "maximum": 90.539
+    },
+    "read": {
+      "unit": "ms",
+      "count": 30,
+      "p50": 44.009,
+      "p95": 44.929,
+      "maximum": 48.119
+    },
+    "injected_failure_ms": 1009.961,
+    "recovery_read_ms": 46.949,
+    "recovery_repeat_ms": 87.1
+  },
+  "failure": {
+    "expected_error_type": "ConnectTimeoutError",
+    "dependency_process_stopped": false,
+    "healthy_client_restored": true
+  },
+  "checks": {
+    "load_wrote_or_reused_all_events": {
+      "status": "passed"
+    },
+    "repeated_request_added_no_events": {
+      "status": "passed"
+    },
+    "all_reads_returned_expected_event": {
+      "status": "passed"
+    },
+    "dependency_unavailable_observed": {
+      "status": "passed"
+    },
+    "recovery_read_succeeded": {
+      "status": "passed"
+    },
+    "recovery_repeat_was_idempotent": {
+      "status": "passed"
+    }
+  },
+  "limits": [
+    "Local sequential workload; p95 depends on host and sample size.",
+    "Fault is an isolated unavailable endpoint, not an outage of the Compose container.",
+    "No AWS, production SLA, concurrency or capacity conclusion."
+  ]
+}

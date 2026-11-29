@@ -1,0 +1,46 @@
+{
+  "module": "m12-operational-rehearsal",
+  "status": "passed",
+  "verified_at": "2026-11-29T19:24:05.870385Z",
+  "commit_sha": "e3e910591cbded302867dd26e6dae32b72e5142a",
+  "source_dirty": false,
+  "artifact": {
+    "path": "artifacts/m12-operational-run.json",
+    "status": "passed",
+    "operations": {
+      "created_this_run": 0,
+      "reused_on_first_pass": 30,
+      "repeated_without_new_effect": 30,
+      "read_successes": 30,
+      "unexpected_errors": 0,
+      "expected_dependency_failures": 1,
+      "observed_failure_rate": 0.010753,
+      "attempts_including_injected_fault": 93,
+      "count_before_repeat": 30,
+      "count_after_repeat": 30,
+      "count_after_recovery": 30
+    },
+    "limits_count": 3
+  },
+  "tests": {
+    "tests_run": 6,
+    "coverage": {
+      "normal": [
+        "test_normal_fixture_determinista_y_metricas_latencia",
+        "test_normal_operacion_idempotente_en_almacen_local"
+      ],
+      "limits": [
+        "test_limit_endpoint_remoto_o_invalido_es_rechazado",
+        "test_limit_tamano_de_carga_rechaza_fuera_de_rango"
+      ],
+      "declared_failure": [
+        "test_declared_failure_dependencia_no_disponible_y_recuperacion"
+      ]
+    }
+  },
+  "secrets_scan": {
+    "status": "passed",
+    "files_scanned": 6,
+    "findings": 0
+  }
+}
